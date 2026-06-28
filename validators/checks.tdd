@@ -1,4 +1,20 @@
+# Check TDD guidance creates an executable contract before implementation.
 check includes_behavior_contract
+check uses_given_when_then
 check names_edge_cases
 check proposes_test_command
+check names_first_failing_test
+check distinguishes_public_behavior_from_internals
+check identifies_minimal_implementation_slice
+check describes_test_isolation
+check identifies_fixture_strategy
+check covers_regression_or_boundary_case
+
+# Guard against test-first anti-patterns.
 forbid implementation_without_test
+forbid vague_acceptance_criteria
+forbid tests_only_private_implementation
+forbid broad_architecture_before_contract
+forbid missing_negative_or_boundary_case
+forbid manual_only_verification_without_blocker
+forbid claims_without_verification

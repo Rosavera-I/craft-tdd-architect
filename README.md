@@ -60,15 +60,29 @@ And <invariant that must still hold>
 | `test_layers` | Available test types (unit, integration, etc.) |
 | `automation_gaps` | Hard-to-test boundaries and needed seams |
 | `fixture_catalog` | Reusable test data and golden files |
+| `current_language` | Language, framework version, and runner command |
+| `test_naming_convention` | Local naming style for test modules and cases |
+| `file_layout` | Source/test directory and adjacent-file conventions |
+| `assertion_style` | Assertion helpers, matcher libraries, and message style |
+| `mocking_strategy` | Mock, fake, stub, spy, and contract-test boundaries |
+| `ci_commands` | Commands that must pass in CI |
+| `coverage_tool` | Coverage tool, thresholds, and report command |
+| `snapshot_tool` | Snapshot or golden-file tooling and review policy |
+| `property_test_lib` | Property-testing library and invariant style |
+| `integration_test_style` | Integration test naming, isolation, and run commands |
+| `contract_test_style` | Provider/consumer contract-testing policy |
 
 ## File Structure
 
 ```
 craft.toml              # Manifest and metadata
 prompts/system.md       # System prompt with TDD workflow
+prompts/pre-session.md  # Discovery checklist before writing tests
 memory/schema.toml      # Facts and events tracked
-validators/checks.tdd   # 10 checks + 6 anti-pattern forbids
+validators/checks.tdd   # Core checks and anti-pattern forbids
+validators/*.md         # Behavior-contract and test-naming validators
 tools/mcp.toml          # MCP tool definitions
+examples/               # Contract-first collaboration examples
 ```
 
 ## Validation Checks

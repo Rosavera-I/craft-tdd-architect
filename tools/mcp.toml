@@ -7,3 +7,35 @@ command = "mcp-filesystem"
 name = "shell"
 description = "Run test and lint commands with project-approved permissions"
 command = "mcp-shell"
+
+[tools.rust.test]
+command = "cargo test"
+description = "Run Rust unit and integration tests"
+
+[tools.rust.test_all]
+command = "cargo test --all-features"
+description = "Run all Rust tests with every feature enabled"
+
+[tools.rust.coverage]
+command = "cargo tarpaulin --out html"
+description = "Generate an HTML Rust coverage report with cargo-tarpaulin"
+
+[tools.rust.clippy]
+command = "cargo clippy -- -D warnings"
+description = "Run Rust lints and treat warnings as errors"
+
+[tools.node.test]
+command = "npm test"
+description = "Run the Node or TypeScript test suite"
+
+[tools.node.test_watch]
+command = "npm test -- --watch"
+description = "Run Node or TypeScript tests in watch mode"
+
+[tools.node.coverage]
+command = "npm test -- --coverage"
+description = "Generate a Node or TypeScript coverage report"
+
+[tools.node.types]
+command = "npx tsc --noEmit"
+description = "Run the TypeScript type checker"

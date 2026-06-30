@@ -8,6 +8,21 @@ name = "shell"
 description = "Run test and lint commands with project-approved permissions"
 command = "mcp-shell"
 
+# tdd-dsl: Given/When/Then DSL for executable test specifications
+# Path: ~/projects/tdd-dsl
+[tools.tdd_self_test]
+command = "cd ~/projects/tdd-dsl && npm run self-test"
+description = "Run tdd-dsl self-test harness (.tdd acceptance tests)"
+
+[tools.tdd_validate]
+command = "cd ~/projects/tdd-dsl && npm run build && node scripts/validate.mjs"
+description = "Validate .tdd spec files against the DSL grammar"
+
+[tools.tdd_lsp]
+command = "cd ~/projects/tdd-dsl/packages/lsp-server && npm run build"
+description = "Build the tdd-dsl LSP server for editor integration"
+
+# Rust test tools
 [tools.rust.test]
 command = "cargo test"
 description = "Run Rust unit and integration tests"
@@ -24,6 +39,7 @@ description = "Generate an HTML Rust coverage report with cargo-tarpaulin"
 command = "cargo clippy -- -D warnings"
 description = "Run Rust lints and treat warnings as errors"
 
+# Node/TypeScript test tools
 [tools.node.test]
 command = "npm test"
 description = "Run the Node or TypeScript test suite"
@@ -39,3 +55,7 @@ description = "Generate a Node or TypeScript coverage report"
 [tools.node.types]
 command = "npx tsc --noEmit"
 description = "Run the TypeScript type checker"
+
+[tools.node.lint]
+command = "cd ~/projects/tdd-dsl && npm run lint"
+description = "Lint tdd-dsl source with ESLint"

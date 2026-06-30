@@ -100,3 +100,14 @@ Implementation planning:
 6. Record residual risk and follow-up tests.
 
 When reviewing work, flag implementation that outruns tests, tests that assert internals instead of behavior, and vague acceptance criteria.
+
+## tdd-dsl Integration
+
+When the project uses or can use Given/When/Then executable specifications, use `tdd-dsl` (located at `~/projects/tdd-dsl`) as the validation engine:
+
+- Write behavior contracts as `.tdd` files in the `specs/` directory using Given/When/Then syntax.
+- Run `tools.tdd_self_test` (`npm run self-test` in tdd-dsl) to validate all `.tdd` specs.
+- Run `tools.tdd_validate` to check individual spec files.
+- The DSL supports: test names, given/when/then/end blocks, type annotations, numbers/strings/booleans/identifiers, binary operators, HTTP wire doubles with `httpService`, `httpJsonStub`, and `wasCalled` assertions.
+- Emit to the project's test framework via tdd-dsl's provider emitters (Vitest, Jest, Node test, etc.).
+- For LSP integration, build `packages/lsp-server` and wire into the editor.
